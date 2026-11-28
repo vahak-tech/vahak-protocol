@@ -1,0 +1,6 @@
+{
+  "max_concurrency": 1,
+  "min_interval_ms": 2000,
+  "name": "quotes.toscrape.com",
+  "scope": "host"
+}

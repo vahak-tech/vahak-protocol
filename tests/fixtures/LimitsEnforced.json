@@ -1,0 +1,7 @@
+{
+  "cpus": true,
+  "memory": true,
+  "output": true,
+  "pids": true,
+  "timeout": true
+}

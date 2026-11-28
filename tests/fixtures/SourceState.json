@@ -1,0 +1,20 @@
+{
+  "hosts": [
+    {
+      "backoff_until": "2026-11-28T12:10:00Z",
+      "name": "quotes.toscrape.com",
+      "scope": "host",
+      "state": "backing_off"
+    }
+  ],
+  "rate_rules": [
+    {
+      "max_concurrency": 1,
+      "min_interval_ms": 2000,
+      "name": "quotes.toscrape.com",
+      "scope": "host"
+    }
+  ],
+  "source_id": "019a0000-0000-7000-8000-000000000006",
+  "updated_at": "2026-11-28T12:00:00Z"
+}

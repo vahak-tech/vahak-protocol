@@ -1,0 +1,7 @@
+{
+  "code": "conflict",
+  "details": {
+    "state": "lost"
+  },
+  "message": "The attempt is not running."
+}

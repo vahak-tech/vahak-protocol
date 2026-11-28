@@ -1,0 +1,38 @@
+{
+  "attempt": {
+    "id": "019a0000-0000-7000-8000-000000000004",
+    "number": 1,
+    "retry_of": null
+  },
+  "endpoint": "https://quotes.toscrape.com/",
+  "instruction": {
+    "bundle_id": "019a0000-0000-7000-8000-000000000002",
+    "entrypoint": "main.py",
+    "params": {
+      "limit": 10
+    },
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": 1
+  },
+  "job": {
+    "id": "019a0000-0000-7000-8000-000000000005",
+    "instruction_version": 1
+  },
+  "lease_attempts": null,
+  "rate_rules": [
+    {
+      "max_concurrency": 1,
+      "min_interval_ms": 2000,
+      "name": "quotes.toscrape.com",
+      "scope": "host"
+    }
+  ],
+  "resumed": false,
+  "source": {
+    "base_url": "https://quotes.toscrape.com/",
+    "id": "019a0000-0000-7000-8000-000000000006",
+    "name": "Quotes"
+  },
+  "valid_for_ms": 60000,
+  "wait_ms": 0
+}

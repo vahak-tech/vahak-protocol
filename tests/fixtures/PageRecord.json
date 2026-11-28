@@ -1,0 +1,10 @@
+{
+  "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "error": null,
+  "fetched_at": "2026-11-28T12:00:00Z",
+  "final_url": "https://quotes.toscrape.com/",
+  "http_status": 200,
+  "size_bytes": 11000,
+  "uid": "019a0000-0000-7000-8000-000000000003",
+  "url": "https://quotes.toscrape.com/"
+}

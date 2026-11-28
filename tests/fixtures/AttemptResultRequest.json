@@ -1,0 +1,31 @@
+{
+  "bytes_in": 11000,
+  "bytes_out": 300,
+  "duration_ms": 420,
+  "error": null,
+  "extracted_endpoints": [],
+  "http_status": 200,
+  "kind": "fetch",
+  "navigations_seen": 1,
+  "page": {
+    "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "error": null,
+    "fetched_at": "2026-11-28T12:00:00Z",
+    "final_url": "https://quotes.toscrape.com/",
+    "http_status": 200,
+    "size_bytes": 11000,
+    "uid": "019a0000-0000-7000-8000-000000000003",
+    "url": "https://quotes.toscrape.com/"
+  },
+  "retry_after_s": null,
+  "sandbox": {
+    "exit_code": 0,
+    "killed_by_limit": null,
+    "refused_connections": 1,
+    "refused_hosts": [
+      "example.org"
+    ]
+  },
+  "signal": null,
+  "status": "succeeded"
+}

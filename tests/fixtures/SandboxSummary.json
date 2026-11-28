@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "killed_by_limit": null,
+  "refused_connections": 1,
+  "refused_hosts": [
+    "example.org"
+  ]
+}

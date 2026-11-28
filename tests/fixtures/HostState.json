@@ -1,0 +1,6 @@
+{
+  "backoff_until": "2026-11-28T12:10:00Z",
+  "name": "quotes.toscrape.com",
+  "scope": "host",
+  "state": "backing_off"
+}

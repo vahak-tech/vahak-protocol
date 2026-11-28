@@ -1,0 +1,10 @@
+{
+  "attempt": {
+    "id": "019a0000-0000-7000-8000-000000000004",
+    "number": 1,
+    "retry_of": null
+  },
+  "endpoint": "https://quotes.toscrape.com/page/2/",
+  "valid_for_ms": 62000,
+  "wait_ms": 2000
+}

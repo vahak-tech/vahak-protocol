@@ -1,0 +1,12 @@
+{
+  "code": "Ab3dEf7h",
+  "device_name": "old-laptop",
+  "network": {
+    "local_ip": "192.168.1.20",
+    "public_ip": "203.0.113.7"
+  },
+  "platform": "Linux-x86_64",
+  "protocol_version": "2.0",
+  "purge_mode": "off",
+  "vahan_version": "0.1.0"
+}

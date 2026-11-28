@@ -1,0 +1,22 @@
+{
+  "expires_at": "2026-11-28T12:10:00Z",
+  "manifest": {
+    "allowed_hosts": [
+      "quotes.toscrape.com"
+    ],
+    "entrypoint": "main.py",
+    "limits": {
+      "cpus": 1.0,
+      "memory_mb": 512,
+      "output_bytes": 10000000,
+      "pids": 128,
+      "timeout_s": 60
+    },
+    "needs_browser": false,
+    "packages": [],
+    "python_version": "3.12"
+  },
+  "org_id": "019a0000-0000-7000-8000-000000000001",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "version": 1
+}

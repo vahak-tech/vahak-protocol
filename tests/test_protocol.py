@@ -1,0 +1,63 @@
+import pytest
+from examples import claims
+from pydantic import ValidationError
+
+from vahak_protocol import PROTOCOL_VERSION
+from vahak_protocol.errors import HTTP_STATUS, ErrorCode
+from vahak_protocol.events import Command, HostState
+from vahak_protocol.jobs import HeartbeatResponse
+from vahak_protocol.pairing import PAIRING_CODE_ALPHABET
+from vahak_protocol.sandbox import SandboxStatus, signing_payload
+from vahak_protocol.version import is_compatible, parse_version
+
+
+def test_version_range():
+    assert is_compatible(PROTOCOL_VERSION, "2.0", "2.0")
+    assert is_compatible("2.1", "2.0", "2.3")
+    for bad in ("1.0", "3.0", "2.4", "2", "x.y", "", "2.-1"):
+        assert not is_compatible(bad, "2.0", "2.3"), bad
+    with pytest.raises(ValueError):
+        parse_version("2.0.1")
+
+
+def test_every_error_code_has_a_status():
+    assert set(HTTP_STATUS) == set(ErrorCode)
+    assert HTTP_STATUS[ErrorCode.protocol_incompatible] == 426
+
+
+def test_code_alphabet_has_56_unambiguous_characters():
+    assert len(set(PAIRING_CODE_ALPHABET)) == len(PAIRING_CODE_ALPHABET) == 56
+    assert not set("0Oo1lI") & set(PAIRING_CODE_ALPHABET)
+
+
+def test_unknown_enum_values_and_command_types_still_parse():
+    assert SandboxStatus.model_validate({"status": "new"}).status == "unknown"
+    host = HostState.model_validate({"scope": "host", "name": "a.com", "state": "odd"})
+    assert host.state == "unknown"
+    command = Command.model_validate(
+        {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "type": "teleport",
+            "issued_at": "2026-11-28T00:00:00Z",
+            "expires_at": "2026-11-28T00:10:00Z",
+        }
+    )
+    assert command.type == "teleport"
+
+
+def test_naive_timestamps_are_rejected():
+    with pytest.raises(ValidationError):
+        HeartbeatResponse(server_time="2026-11-28T12:00:00")
+
+
+def test_signing_payload_is_canonical_and_covers_every_claim():
+    base = signing_payload(claims)
+    assert base == signing_payload(type(claims).model_validate_json(claims.model_dump_json()))
+    for change in (
+        {"version": 2},
+        {"sha256": "b" * 64},
+        {"org_id": "019a0000-0000-7000-8000-000000000099"},
+        {"expires_at": "2027-01-01T00:00:00Z"},
+    ):
+        altered = type(claims).model_validate(claims.model_dump(mode="json") | change)
+        assert signing_payload(altered) != base

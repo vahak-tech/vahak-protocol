@@ -1,0 +1,16 @@
+{
+  "device_id": "019a0000-0000-7000-8000-000000000008",
+  "pilot_key": {
+    "fingerprint": "SHA256:Yw3NKWbEM2aRElRIu7JbT/QSpJxzLbLIq8G4WBvXEN0",
+    "public_key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+  },
+  "server": {
+    "heartbeat_interval_s": 15,
+    "org_id": "019a0000-0000-7000-8000-000000000001",
+    "protocol": {
+      "max": "2.0",
+      "min": "2.0"
+    }
+  },
+  "token": "vhn_example"
+}

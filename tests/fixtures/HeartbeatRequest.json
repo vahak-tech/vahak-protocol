@@ -1,0 +1,25 @@
+{
+  "active_attempt_id": "019a0000-0000-7000-8000-000000000004",
+  "at": "2026-11-28T12:00:00Z",
+  "cpu_percent": 12.5,
+  "disk_free_bytes": 10000000000,
+  "network": {
+    "local_ip": "192.168.1.20",
+    "public_ip": "203.0.113.7"
+  },
+  "purge_mode": "off",
+  "ram_percent": 48.0,
+  "sandbox": {
+    "image_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "limits_enforced": {
+      "cpus": true,
+      "memory": true,
+      "output": true,
+      "pids": true,
+      "timeout": true
+    },
+    "pinned_key_fingerprint": "SHA256:Yw3NKWbEM2aRElRIu7JbT/QSpJxzLbLIq8G4WBvXEN0",
+    "podman_version": "5.2.0",
+    "status": "ok"
+  }
+}
