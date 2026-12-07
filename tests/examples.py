@@ -135,6 +135,7 @@ EXAMPLES = [
     jobs.AttemptResultRequest(
         status="succeeded",
         http_status=200,
+        final_url="https://quotes.toscrape.com/",
         duration_ms=420,
         page=page,
         kind="fetch",
@@ -149,10 +150,11 @@ EXAMPLES = [
         cpu_percent=12.5,
         ram_percent=48.0,
         active_attempt_id=uid(4),
+        paused=False,
         purge_mode="off",
         disk_free_bytes=10_000_000_000,
         network=network,
         sandbox=sandbox_status,
     ),
-    jobs.HeartbeatResponse(server_time=AT),
+    jobs.HeartbeatResponse(server_time=AT, paused=False),
 ]

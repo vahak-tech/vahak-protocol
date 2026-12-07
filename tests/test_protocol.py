@@ -5,7 +5,7 @@ from pydantic import ValidationError
 from vahak_protocol import PROTOCOL_VERSION
 from vahak_protocol.errors import HTTP_STATUS, ErrorCode
 from vahak_protocol.events import Command, HostState
-from vahak_protocol.jobs import HeartbeatResponse
+from vahak_protocol.jobs import AttemptResultRequest, HeartbeatRequest, HeartbeatResponse
 from vahak_protocol.pairing import PAIRING_CODE_ALPHABET
 from vahak_protocol.sandbox import SandboxStatus, signing_payload
 from vahak_protocol.version import is_compatible, parse_version
@@ -61,3 +61,12 @@ def test_signing_payload_is_canonical_and_covers_every_claim():
     ):
         altered = type(claims).model_validate(claims.model_dump(mode="json") | change)
         assert signing_payload(altered) != base
+
+
+def test_optional_paused_and_final_url_default_to_none():
+    hb = HeartbeatRequest(at="2026-11-28T12:00:00Z", cpu_percent=1.0, ram_percent=10.0)
+    assert hb.paused is None
+    resp = HeartbeatResponse(server_time="2026-11-28T12:00:00Z")
+    assert resp.paused is None
+    res = AttemptResultRequest(status="failed")
+    assert res.final_url is None

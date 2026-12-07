@@ -4,6 +4,7 @@
   "duration_ms": 420,
   "error": null,
   "extracted_endpoints": [],
+  "final_url": "https://quotes.toscrape.com/",
   "http_status": 200,
   "kind": "fetch",
   "navigations_seen": 1,

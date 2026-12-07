@@ -105,6 +105,7 @@ class AttemptResultRequest(WireModel):
     status: ResultStatus
     http_status: int | None = Field(default=None, ge=100, le=599)
     error: str | None = Field(default=None, max_length=500)
+    final_url: str | None = Field(default=None, max_length=2048)
     retry_after_s: int | None = Field(default=None, ge=0)
     signal: Signal | None = None
     duration_ms: int | None = Field(default=None, ge=0)
@@ -129,6 +130,7 @@ class HeartbeatRequest(WireModel):
     cpu_percent: float = Field(ge=0)
     ram_percent: float = Field(ge=0, le=100)
     active_attempt_id: Id | None = None
+    paused: bool | None = None
     purge_mode: PurgeMode | None = None
     disk_free_bytes: int | None = Field(default=None, ge=0)
     network: Network | None = None
@@ -137,3 +139,4 @@ class HeartbeatRequest(WireModel):
 
 class HeartbeatResponse(WireModel):
     server_time: UtcDatetime
+    paused: bool | None = None
