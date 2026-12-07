@@ -88,6 +88,25 @@ class PurgeMode(str, Enum):
     reactive = "reactive"
 
 
+class StorageMode(str, Enum):
+    reactive = "reactive"
+    periodic = "periodic"
+    one_time = "one_time"
+
+
+class ExportStatus(str, Enum):
+    pending = "pending"
+    ready = "ready"
+    failed = "failed"
+
+
+class PurgeStatus(str, Enum):
+    pending = "pending"
+    completed = "completed"
+    partial = "partial"
+    failed = "failed"
+
+
 class CommandType(str, Enum):
     pause = "pause"
     resume = "resume"
@@ -95,6 +114,7 @@ class CommandType(str, Enum):
     set_proxy = "set_proxy"
     fetch_page = "fetch_page"
     push_pages = "push_pages"
+    purge_pages = "purge_pages"
 
 
 class RateRule(WireModel):

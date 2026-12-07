@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from uuid import UUID
 
-from vahak_protocol import common, errors, events, jobs, pairing, sandbox, sync
+from vahak_protocol import common, errors, events, jobs, pairing, purge, relay, sandbox, sync
 
 
 def uid(n: int) -> UUID:
@@ -74,6 +74,7 @@ error_detail = errors.ErrorDetail(
     code="conflict", message="The attempt is not running.", details={"state": "lost"}
 )
 
+push_item = relay.PushPageItem(page_id=uid(3), client_uid=str(uid(3)))
 EXAMPLES = [
     rule,
     network,
@@ -157,4 +158,14 @@ EXAMPLES = [
         sandbox=sandbox_status,
     ),
     jobs.HeartbeatResponse(server_time=AT, paused=False),
+    relay.FetchPagePayload(request_id=uid(11), page_id=uid(3), client_uid=str(uid(3))),
+    push_item,
+    relay.PushPagesPayload(request_id=uid(12), pages=[push_item], delete_after=False),
+    relay.RelayUploadResponse(received_bytes=11000, content_hash=f"sha256:{SHA}"),
+    relay.PageContentUploadResponse(
+        page_id=uid(3), stored_locations=["s3"], deleted_local=False
+    ),
+    purge.PurgePagesPayload(purge_request_id=uid(13), client_uids=[str(uid(3))]),
+    purge.PurgeAckRequest(deleted_uids=[str(uid(3))], missing_uids=[]),
+    purge.PurgedLocalNotice(client_uids=[str(uid(3))]),
 ]
