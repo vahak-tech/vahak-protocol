@@ -106,6 +106,7 @@ class SandboxStatus(WireModel):
     image_digest: str | None = None
     limits_enforced: LimitsEnforced = Field(default_factory=LimitsEnforced)
     pinned_key_fingerprint: str | None = None
+    has_browser: bool = False
 
 
 class SandboxSummary(WireModel):

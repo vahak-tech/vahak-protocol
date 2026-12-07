@@ -70,3 +70,5 @@ def test_optional_paused_and_final_url_default_to_none():
     assert resp.paused is None
     res = AttemptResultRequest(status="failed")
     assert res.final_url is None
+    sb = SandboxStatus(status="ok")
+    assert sb.has_browser is False

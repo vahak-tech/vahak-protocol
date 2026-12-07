@@ -11,6 +11,7 @@
   "purge_mode": "off",
   "ram_percent": 48.0,
   "sandbox": {
+    "has_browser": false,
     "image_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "limits_enforced": {
       "cpus": true,

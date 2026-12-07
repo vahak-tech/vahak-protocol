@@ -1,4 +1,5 @@
 {
+  "has_browser": false,
   "image_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "limits_enforced": {
     "cpus": true,
