@@ -85,6 +85,20 @@ def key_fingerprint(public_key_b64: str) -> str:
     return f"SHA256:{digest}"
 
 
+def pilot_key_rotation_payload(org_id: Id, new_public_key: str, issued_at: UtcDatetime) -> bytes:
+    """Canonical bytes the previous pinned pilot key signs to authorise a replacement key."""
+    return json.dumps(
+        {
+            "org_id": str(org_id),
+            "new_public_key": new_public_key,
+            "issued_at": issued_at.isoformat(),
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+    ).encode("ascii")
+
+
 class PilotKey(WireModel):
     public_key: str = Field(description="base64 of the raw 32-byte Ed25519 public key")
     fingerprint: str

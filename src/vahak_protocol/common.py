@@ -114,6 +114,7 @@ class CommandType(str, Enum):
     fetch_page = "fetch_page"
     push_pages = "push_pages"
     purge_pages = "purge_pages"
+    rotate_pilot_key = "rotate_pilot_key"
 
 
 class RateRule(WireModel):

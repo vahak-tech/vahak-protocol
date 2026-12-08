@@ -109,6 +109,7 @@ EXAMPLES = [
     events.PausePayload(),
     events.ResumePayload(),
     events.AbortPayload(attempt_id=uid(4), reason="admin"),
+    events.RotatePilotKeyPayload(new_public_key="cHVia2V5", signature="c2ln", issued_at=AT),
     events.CommandAckRequest(status="completed"),
     page,
     jobs.NextAttemptRequest(crawl_delay_s=5.0),

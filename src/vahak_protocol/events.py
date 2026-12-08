@@ -80,6 +80,12 @@ class AbortPayload(WireModel):
     reason: AbortReason
 
 
+class RotatePilotKeyPayload(WireModel):
+    new_public_key: str
+    signature: str
+    issued_at: UtcDatetime
+
+
 class AckStatus(str, Enum):
     received = "received"
     completed = "completed"
