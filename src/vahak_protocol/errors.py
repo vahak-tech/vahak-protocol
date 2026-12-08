@@ -13,7 +13,6 @@ class ErrorCode(str, Enum):
     pairing_code_invalid = "pairing_code_invalid"
     unauthorized = "unauthorized"
     device_revoked = "device_revoked"
-    usage_limit_reached = "usage_limit_reached"
     not_found = "not_found"
     bundle_not_found = "bundle_not_found"
     conflict = "conflict"
@@ -33,7 +32,6 @@ HTTP_STATUS: dict[ErrorCode, int] = {
     ErrorCode.pairing_code_invalid: 400,
     ErrorCode.unauthorized: 401,
     ErrorCode.device_revoked: 403,
-    ErrorCode.usage_limit_reached: 403,
     ErrorCode.not_found: 404,
     ErrorCode.bundle_not_found: 404,
     ErrorCode.conflict: 409,

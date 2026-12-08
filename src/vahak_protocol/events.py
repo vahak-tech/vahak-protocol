@@ -80,10 +80,6 @@ class AbortPayload(WireModel):
     reason: AbortReason
 
 
-class SetProxyPayload(WireModel):
-    proxy_url: str | None = None
-
-
 class AckStatus(str, Enum):
     received = "received"
     completed = "completed"

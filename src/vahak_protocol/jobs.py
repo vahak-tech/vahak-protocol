@@ -18,19 +18,18 @@ from vahak_protocol.sync import PageRecord
 
 # A 204 has no body, so the retry delay travels in a header.
 RETRY_AFTER_MS_HEADER = "X-Vahak-Retry-After-Ms"
-MAX_LEASE_SIZE = 10
 MAX_EXTRACTED_ENDPOINTS = 5000
 
-# Result errors with a fixed meaning. A "blocked" result with one of these is
-# voided: recorded as aborted and not billed.
+# Result errors with a fixed preflight meaning. A "blocked" result with one of
+# these is recorded as aborted without storing a failed page.
 ERROR_BLOCKED_BY_ROBOTS = "blocked_by_robots"
 ERROR_BLOCKED_BY_OWNER = "blocked_by_owner"
 # robots.txt could not be read, so the endpoint was not requested. It can be tried later.
 ERROR_ROBOTS_UNAVAILABLE = "robots_unavailable"
-# The device's sandbox failed its own check, so nothing was run. Not billed, and the endpoint
+# The device's sandbox failed its own check, so nothing was run, and the endpoint
 # stays pending for a device whose sandbox works.
 ERROR_SANDBOX_UNSAFE = "sandbox_unsafe"
-VOIDING_ERRORS = (
+PREFLIGHT_ERRORS = (
     ERROR_BLOCKED_BY_ROBOTS,
     ERROR_BLOCKED_BY_OWNER,
     ERROR_ROBOTS_UNAVAILABLE,
@@ -46,8 +45,6 @@ class NextAttemptRequest(WireModel):
     job_id: Id | None = None
     # The Crawl-delay of the host this device was last granted.
     crawl_delay_s: float | None = Field(default=None, ge=0, le=3600)
-    proxy_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,64}$")
-    lease_size: int | None = Field(default=None, ge=1, le=MAX_LEASE_SIZE)
 
 
 class GrantAttempt(WireModel):
@@ -67,13 +64,6 @@ class GrantSource(WireModel):
     base_url: str
 
 
-class LeaseAttempt(WireModel):
-    attempt: GrantAttempt
-    endpoint: str
-    wait_ms: int = Field(ge=0)
-    valid_for_ms: int = Field(ge=0)
-
-
 class Grant(WireModel):
     attempt: GrantAttempt
     job: GrantJob
@@ -84,7 +74,6 @@ class Grant(WireModel):
     wait_ms: int = Field(ge=0)
     valid_for_ms: int = Field(ge=0)
     resumed: bool = False
-    lease_attempts: list[LeaseAttempt] | None = None
 
 
 class ResultStatus(str, Enum):

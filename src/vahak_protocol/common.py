@@ -111,7 +111,6 @@ class CommandType(str, Enum):
     pause = "pause"
     resume = "resume"
     abort = "abort"
-    set_proxy = "set_proxy"
     fetch_page = "fetch_page"
     push_pages = "push_pages"
     purge_pages = "purge_pages"

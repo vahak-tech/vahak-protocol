@@ -59,12 +59,6 @@ page = sync.PageRecord(
     size_bytes=11000,
 )
 grant_attempt = jobs.GrantAttempt(id=uid(4), number=1)
-lease = jobs.LeaseAttempt(
-    attempt=grant_attempt,
-    endpoint="https://quotes.toscrape.com/page/2/",
-    wait_ms=2000,
-    valid_for_ms=62000,
-)
 grant_job = jobs.GrantJob(id=uid(5), instruction_version=1)
 grant_source = jobs.GrantSource(id=uid(6), name="Quotes", base_url="https://quotes.toscrape.com/")
 host_state = events.HostState(
@@ -115,14 +109,12 @@ EXAMPLES = [
     events.PausePayload(),
     events.ResumePayload(),
     events.AbortPayload(attempt_id=uid(4), reason="admin"),
-    events.SetProxyPayload(proxy_url=None),
     events.CommandAckRequest(status="completed"),
     page,
     jobs.NextAttemptRequest(crawl_delay_s=5.0),
     grant_attempt,
     grant_job,
     grant_source,
-    lease,
     jobs.Grant(
         attempt=grant_attempt,
         job=grant_job,
@@ -162,9 +154,7 @@ EXAMPLES = [
     push_item,
     relay.PushPagesPayload(request_id=uid(12), pages=[push_item], delete_after=False),
     relay.RelayUploadResponse(received_bytes=11000, content_hash=f"sha256:{SHA}"),
-    relay.PageContentUploadResponse(
-        page_id=uid(3), stored_locations=["s3"], deleted_local=False
-    ),
+    relay.PageContentUploadResponse(page_id=uid(3), stored_locations=["s3"], deleted_local=False),
     purge.PurgePagesPayload(purge_request_id=uid(13), client_uids=[str(uid(3))]),
     purge.PurgeAckRequest(deleted_uids=[str(uid(3))], missing_uids=[]),
     purge.PurgedLocalNotice(client_uids=[str(uid(3))]),
