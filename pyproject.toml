@@ -28,6 +28,7 @@ dependencies = ["pydantic>=2.6.0"]
 [project.urls]
 Homepage = "https://vahak.tech"
 Repository = "https://github.com/vahak-tech/vahak-protocol"
+Changelog = "https://github.com/vahak-tech/vahak-protocol/blob/main/CHANGELOG.md"
 Issues = "https://github.com/vahak-tech/vahak-protocol/issues"
 
 [dependency-groups]
