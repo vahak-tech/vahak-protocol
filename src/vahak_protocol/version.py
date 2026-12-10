@@ -5,7 +5,7 @@ bumps the major. 2.0 is the first released version: the sandbox amendment
 changed the meaning of a grant's ``instruction`` from the first draft's 1.0.
 """
 
-PROTOCOL_VERSION = "2.0"
+PROTOCOL_VERSION = "2.1"
 PROTOCOL_HEADER = "X-Vahak-Protocol"
 
 

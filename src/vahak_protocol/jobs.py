@@ -1,6 +1,7 @@
 """The next-attempt request, the grant, the attempt result and the heartbeat."""
 
 from enum import Enum
+from typing import Annotated
 
 from pydantic import Field
 
@@ -19,6 +20,8 @@ from vahak_protocol.sync import PageRecord
 # A 204 has no body, so the retry delay travels in a header.
 RETRY_AFTER_MS_HEADER = "X-Vahak-Retry-After-Ms"
 MAX_EXTRACTED_ENDPOINTS = 5000
+MAX_LOG_LINES = 100
+MAX_LOG_LINE_CHARS = 500
 
 # Result errors with a fixed preflight meaning. A "blocked" result with one of
 # these is recorded as aborted without storing a failed page.
@@ -74,6 +77,7 @@ class Grant(WireModel):
     wait_ms: int = Field(ge=0)
     valid_for_ms: int = Field(ge=0)
     resumed: bool = False
+    required_tag: str | None = Field(default=None, max_length=64)
 
 
 class ResultStatus(str, Enum):
@@ -105,6 +109,9 @@ class AttemptResultRequest(WireModel):
     bytes_in: int | None = Field(default=None, ge=0)
     bytes_out: int | None = Field(default=None, ge=0)
     sandbox: SandboxSummary | None = None
+    logs: list[Annotated[str, Field(max_length=MAX_LOG_LINE_CHARS)]] = Field(
+        default_factory=list, max_length=MAX_LOG_LINES
+    )
 
 
 class AttemptResultResponse(WireModel):
@@ -124,6 +131,7 @@ class HeartbeatRequest(WireModel):
     disk_free_bytes: int | None = Field(default=None, ge=0)
     network: Network | None = None
     sandbox: SandboxStatus | None = None
+    tags: list[Annotated[str, Field(max_length=64)]] | None = Field(default=None, max_length=20)
 
 
 class HeartbeatResponse(WireModel):

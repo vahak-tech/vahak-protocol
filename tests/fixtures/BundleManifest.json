@@ -12,5 +12,6 @@
   },
   "needs_browser": false,
   "packages": [],
+  "parameters_schema": null,
   "python_version": "3.12"
 }

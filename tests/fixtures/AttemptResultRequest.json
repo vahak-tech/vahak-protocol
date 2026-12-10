@@ -7,6 +7,7 @@
   "final_url": "https://quotes.toscrape.com/",
   "http_status": 200,
   "kind": "fetch",
+  "logs": [],
   "navigations_seen": 1,
   "page": {
     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",

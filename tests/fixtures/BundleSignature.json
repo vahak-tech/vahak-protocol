@@ -15,6 +15,7 @@
       },
       "needs_browser": false,
       "packages": [],
+      "parameters_schema": null,
       "python_version": "3.12"
     },
     "org_id": "019a0000-0000-7000-8000-000000000001",

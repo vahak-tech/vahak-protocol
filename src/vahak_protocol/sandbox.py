@@ -41,6 +41,7 @@ class BundleManifest(WireModel):
     allowed_hosts: list[str] = Field(default_factory=list)
     limits: BundleLimits
     needs_browser: bool = False
+    parameters_schema: dict[str, Any] | None = None
 
 
 class BundleRef(WireModel):
@@ -65,9 +66,13 @@ class BundleSignatureClaims(WireModel):
 
 def signing_payload(claims: BundleSignatureClaims) -> bytes:
     """The canonical bytes both sides sign and verify."""
-    return json.dumps(
-        claims.model_dump(mode="json"), sort_keys=True, separators=(",", ":"), ensure_ascii=True
-    ).encode("ascii")
+    payload = claims.model_dump(mode="json")
+    manifest = payload.get("manifest")
+    if isinstance(manifest, dict) and manifest.get("parameters_schema") is None:
+        manifest.pop("parameters_schema", None)
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode(
+        "ascii"
+    )
 
 
 class BundleSignature(WireModel):

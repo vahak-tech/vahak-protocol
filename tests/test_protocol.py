@@ -12,7 +12,9 @@ from vahak_protocol.version import is_compatible, parse_version
 
 
 def test_version_range():
-    assert is_compatible(PROTOCOL_VERSION, "2.0", "2.0")
+    assert PROTOCOL_VERSION == "2.1"
+    assert is_compatible(PROTOCOL_VERSION, "2.0", "2.1")
+    assert is_compatible("2.0", "2.0", "2.1")
     assert is_compatible("2.1", "2.0", "2.3")
     for bad in ("1.0", "3.0", "2.4", "2", "x.y", "", "2.-1"):
         assert not is_compatible(bad, "2.0", "2.3"), bad
@@ -66,9 +68,35 @@ def test_signing_payload_is_canonical_and_covers_every_claim():
 def test_optional_paused_and_final_url_default_to_none():
     hb = HeartbeatRequest(at="2026-11-28T12:00:00Z", cpu_percent=1.0, ram_percent=10.0)
     assert hb.paused is None
+    assert hb.tags is None
     resp = HeartbeatResponse(server_time="2026-11-28T12:00:00Z")
     assert resp.paused is None
     res = AttemptResultRequest(status="failed")
     assert res.final_url is None
+    assert res.logs == []
     sb = SandboxStatus(status="ok")
     assert sb.has_browser is False
+
+
+def test_parameters_schema_signing_backwards_compatible():
+    base = signing_payload(claims)
+    assert b"parameters_schema" not in base
+    with_schema = type(claims).model_validate(
+        claims.model_dump(mode="json")
+        | {
+            "manifest": claims.manifest.model_dump(mode="json")
+            | {"parameters_schema": {"a": {"type": "string"}}}
+        }
+    )
+    signed_with_schema = signing_payload(with_schema)
+    assert b"parameters_schema" in signed_with_schema
+    assert signed_with_schema != base
+
+
+def test_attempt_result_logs_bounds():
+    ok = AttemptResultRequest(status="succeeded", logs=["hello", "x" * 500])
+    assert len(ok.logs) == 2
+    with pytest.raises(ValidationError):
+        AttemptResultRequest(status="succeeded", logs=["x" * 501])
+    with pytest.raises(ValidationError):
+        AttemptResultRequest(status="succeeded", logs=["x"] * 101)

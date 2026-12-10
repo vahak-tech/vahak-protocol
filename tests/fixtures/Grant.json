@@ -26,6 +26,7 @@
       "scope": "host"
     }
   ],
+  "required_tag": null,
   "resumed": false,
   "source": {
     "base_url": "https://quotes.toscrape.com/",

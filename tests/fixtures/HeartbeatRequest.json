@@ -23,5 +23,6 @@
     "pinned_key_fingerprint": "SHA256:Yw3NKWbEM2aRElRIu7JbT/QSpJxzLbLIq8G4WBvXEN0",
     "podman_version": "5.2.0",
     "status": "ok"
-  }
+  },
+  "tags": null
 }
